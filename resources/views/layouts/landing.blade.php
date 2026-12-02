@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FORSIPOL KM PNP | Forum Studi Islam Politeknik Negeri Padang</title>
-    
+
     <!-- Favicon & Icons (Google Search & Mobile Devices) -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon-192.png') }}">
@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="FORSIPOL KM PNP | Forum Studi Islam Politeknik Negeri Padang">
     <meta name="twitter:description" content="Website Resmi FORSIPOL KM PNP - Unit Kegiatan Mahasiswa Kerohanian Islam Politeknik Negeri Padang.">
     <meta name="twitter:image" content="{{ asset('images/logo-forsipol-square.png') }}">
-    
+
     <!-- Structured Data (JSON-LD) for Google Site Name & Organization -->
     <script type="application/ld+json">
     {
@@ -54,93 +54,88 @@
     }
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body/UI), JetBrains Mono (Tabular/Codes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased selection:bg-primary-500 selection:text-white">
+<body class="bg-ink-50 text-ink-900 antialiased selection:bg-primary-600 selection:text-white overflow-x-clip">
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary-700 focus:text-white focus:text-sm focus:font-semibold">
+        Lewati ke konten utama
+    </a>
+
     <!-- Navbar -->
     <x-navbar />
-    
+
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
         @yield('content')
     </main>
 
     <!-- Footer -->
     <x-footer />
 
-    <!-- Animations Script -->
+    <!-- Counter Animation (Reduced-Motion Aware) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Counter animation
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const counters = document.querySelectorAll('.counter');
-            
-            const animateCounter = (counter) => {
-                const target = +counter.getAttribute('data-target');
+
+            const formatFinal = (counter) => {
+                const target = parseInt(counter.getAttribute('data-target') || '0', 10);
                 const suffix = counter.getAttribute('data-suffix') || '';
-                const duration = 2000; // 2 seconds
-                
-                // Avoid division by zero
-                if (target === 0) {
-                    counter.innerText = '0' + suffix;
+                counter.textContent = target + suffix;
+            };
+
+            if (prefersReduced) {
+                counters.forEach(formatFinal);
+                return;
+            }
+
+            const animateCounter = (counter) => {
+                const target = parseInt(counter.getAttribute('data-target') || '0', 10);
+                const suffix = counter.getAttribute('data-suffix') || '';
+                if (target <= 0) {
+                    counter.textContent = '0' + suffix;
                     return;
                 }
 
-                const increment = target / (duration / 16); 
-                let current = 0;
-                
-                const updateCounter = () => {
-                    current += increment;
-                    if (current < target) {
-                        counter.innerText = Math.ceil(current) + suffix;
-                        requestAnimationFrame(updateCounter);
+                const duration = 1200;
+                const startTime = performance.now();
+
+                const step = (now) => {
+                    const t = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const value = Math.round(eased * target);
+                    counter.textContent = value + suffix;
+                    if (t < 1) {
+                        requestAnimationFrame(step);
                     } else {
-                        counter.innerText = target + suffix;
+                        counter.textContent = target + suffix;
                     }
                 };
-                
-                updateCounter();
-            };
 
-            const observerOptions = {
-                threshold: 0.1
+                requestAnimationFrame(step);
             };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        if (entry.target.classList.contains('counter-trigger')) {
-                            const targetCounters = entry.target.querySelectorAll('.counter');
-                            targetCounters.forEach(c => animateCounter(c));
-                            observer.unobserve(entry.target);
-                        }
-                    }
-                });
-            }, observerOptions);
 
             const statsSection = document.getElementById('stats');
-            if (statsSection) {
-                statsSection.classList.add('counter-trigger');
+            if (statsSection && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.querySelectorAll('.counter').forEach(animateCounter);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+
                 observer.observe(statsSection);
+            } else {
+                counters.forEach(formatFinal);
             }
-
-            // Reveal animations
-            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active', 'animate-fade-in-up');
-                        entry.target.style.opacity = 1;
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            revealElements.forEach(el => revealObserver.observe(el));
         });
     </script>
 </body>

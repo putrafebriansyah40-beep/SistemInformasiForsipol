@@ -1,72 +1,164 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
+@import "./scrollcraft.css";
 
 @theme {
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
-  --color-primary-950: #082f49;
-  
-  --color-secondary-50: #fdfbf7;
-  --color-secondary-100: #fbf5eb;
-  --color-secondary-200: #f5ead2;
-  --color-secondary-300: #eed5a9;
-  --color-secondary-400: #e5ba77;
-  --color-secondary-500: #dba14e;
-  --color-secondary-600: #ce873a;
-  --color-secondary-700: #ac682e;
-  --color-secondary-800: #8a532a;
-  --color-secondary-900: #6f4424;
-  --color-secondary-950: #3f2311;
-  
-  --font-sans: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
+  /* Primary: Sky-Blue Academic Identity (OKLCH calibrated) */
+  --color-primary-50: oklch(0.974 0.015 232);
+  --color-primary-100: oklch(0.942 0.033 232);
+  --color-primary-200: oklch(0.885 0.068 232);
+  --color-primary-300: oklch(0.805 0.112 232);
+  --color-primary-400: oklch(0.705 0.148 233);
+  --color-primary-500: oklch(0.625 0.162 234);
+  --color-primary-600: oklch(0.545 0.158 235);
+  --color-primary-700: oklch(0.465 0.142 236);
+  --color-primary-800: oklch(0.395 0.118 237);
+  --color-primary-900: oklch(0.325 0.092 238);
+  --color-primary-950: oklch(0.225 0.062 238);
+
+  /* Secondary: Warm Amber-Gold Accent (OKLCH calibrated) */
+  --color-secondary-50: oklch(0.980 0.014 78);
+  --color-secondary-100: oklch(0.948 0.036 76);
+  --color-secondary-200: oklch(0.892 0.068 74);
+  --color-secondary-300: oklch(0.822 0.105 72);
+  --color-secondary-400: oklch(0.752 0.132 70);
+  --color-secondary-500: oklch(0.682 0.142 68);
+  --color-secondary-600: oklch(0.585 0.132 65);
+  --color-secondary-700: oklch(0.495 0.115 62);
+  --color-secondary-800: oklch(0.415 0.092 60);
+  --color-secondary-900: oklch(0.345 0.072 58);
+  --color-secondary-950: oklch(0.245 0.048 56);
+
+  /* Tinted Slate Neutrals (subtle brand chroma, never flat gray) */
+  --color-ink-950: oklch(0.185 0.028 238);
+  --color-ink-900: oklch(0.225 0.024 238);
+  --color-ink-800: oklch(0.295 0.022 238);
+  --color-ink-700: oklch(0.375 0.020 238);
+  --color-ink-600: oklch(0.455 0.018 236);
+  --color-ink-500: oklch(0.545 0.016 235);
+  --color-ink-400: oklch(0.665 0.013 234);
+  --color-ink-300: oklch(0.805 0.010 234);
+  --color-ink-200: oklch(0.895 0.009 234);
+  --color-ink-100: oklch(0.952 0.007 234);
+  --color-ink-50: oklch(0.985 0.005 234);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: var(--color-ink-50);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400;
+  /* Architectural Islamic Geometric Lattice (subtle precision hairline, not loud) */
+  .lattice-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230284c7' stroke-opacity='0.075' stroke-width='0.85'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
   }
-  
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary-600 to-secondary-400;
+
+  .lattice-pattern-dark {
+    background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e5ba77' stroke-opacity='0.09' stroke-width='0.8'%3E%3Cpath d='M36 6 L66 36 L36 66 L6 36 Z'/%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 72px 72px;
   }
-  
-  .glass {
-    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-lg shadow-gray-200/50;
+
+  /* Impeccable Elevated Surfaces (Crisp structural border + restrained elevation) */
+  .editorial-panel {
+    background-color: #ffffff;
+    border: 1px solid var(--color-ink-200);
+    box-shadow: 0 12px 32px -18px oklch(0.22 0.04 238 / 0.14);
   }
-  
+
+  .operate-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-ink-200);
+    box-shadow: 0 1px 2px oklch(0.22 0.04 238 / 0.04);
+  }
+
+  /* Compatibility class refined without AI-slop over-glow */
   .glass-card {
-    @apply bg-white/80 backdrop-blur-sm border border-white/60 shadow-xl shadow-gray-200/50 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-200/60 hover:-translate-y-1;
+    background-color: #ffffff;
+    border: 1px solid var(--color-ink-200);
+    box-shadow: 0 8px 24px -16px oklch(0.22 0.04 238 / 0.12);
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
   }
-  
+
+  .glass {
+    background-color: oklch(1 0 0 / 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-ink-200);
+  }
+
   .navbar-floating {
-    @apply mt-3 mx-3 sm:mt-4 sm:mx-4 md:mx-8 rounded-2xl border border-white/50 bg-white/70 backdrop-blur-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300;
+    background-color: oklch(0.995 0.003 234 / 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--color-ink-200);
+    box-shadow: 0 8px 28px -14px oklch(0.22 0.04 238 / 0.12);
   }
-  
-  .nav-link-liquid {
-    @apply relative overflow-hidden transition-all duration-300;
+
+  .nav-link-editorial {
+    position: relative;
+    transition: color 180ms ease;
   }
-  
-  .nav-link-liquid::after {
+
+  .nav-link-editorial::after {
     content: '';
-    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary-500 transition-all duration-300 ease-out rounded-full opacity-0;
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: var(--color-primary-600);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  
-  .nav-link-liquid:hover::after,
-  .nav-link-liquid.active::after {
-    @apply w-3/4 opacity-100;
+
+  .nav-link-editorial:hover::after,
+  .nav-link-editorial.is-active::after {
+    transform: scaleX(1);
   }
-  
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
+
+  .nav-link-editorial.is-active {
+    color: var(--color-primary-700);
+  }
+
+  /* Subtle ink-accent highlight (replaces AI-slop rainbow text gradients) */
+  .text-gradient {
+    color: var(--color-primary-700);
+  }
+
+  .text-gradient-gold {
+    color: var(--color-secondary-700);
+  }
+
+  /* Scroll-coupled editorial step highlight in Chapter 02 */
+  .editorial-step {
+    border: 1px solid var(--color-ink-200);
+    background-color: #ffffff;
+  }
+
+  .editorial-step.is-step-active {
+    border-color: var(--color-primary-300);
+    background-color: oklch(0.985 0.012 232);
+    box-shadow: 0 10px 28px -16px oklch(0.45 0.12 235 / 0.2);
   }
 }
 
@@ -83,26 +175,14 @@
   }
 }
 
-/* Mobile card header text truncation helper */
+/* Mobile card header helper */
 @media (max-width: 639px) {
   .card-header-responsive {
     flex-direction: column;
     align-items: flex-start !important;
     gap: 0.5rem;
   }
-  
   .card-header-responsive > * {
     width: 100%;
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

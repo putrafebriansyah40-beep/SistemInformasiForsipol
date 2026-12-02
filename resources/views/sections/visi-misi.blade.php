@@ -1,147 +1,151 @@
-<!-- Visi Misi Section -->
-<section id="visi-misi" class="relative py-24 sm:py-32 overflow-hidden">
-    <!-- Background -->
-    <div class="absolute inset-0 bg-gradient-to-b from-gray-50 via-primary-50/30 to-gray-50"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-100/20 rounded-full blur-3xl"></div>
+<!-- Chapter 02: Visi, Misi & Tujuan (Scroll-Craft Pinned Chaptered Editorial) -->
+<section id="visi-misi" data-sc-act="visi-misi" class="relative py-20 sm:py-28 bg-ink-50 border-b border-ink-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="text-center mb-16 reveal">
-            <span class="inline-block px-4 py-1.5 rounded-full glass text-xs font-semibold text-secondary-700 uppercase tracking-wider mb-4">Visi & Misi</span>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-gray-900 mb-6">
-                Arah & <span class="text-gradient-gold">Tujuan</span> Kami
-            </h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-secondary-500 to-primary-500 rounded-full mx-auto"></div>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start sc-track" data-sc-steps>
 
-        <!-- Visi Card -->
-        <div class="max-w-4xl mx-auto mb-16 reveal">
-            <div class="relative glass-card rounded-3xl p-8 sm:p-12 overflow-hidden text-center">
-                <!-- Decorative corners -->
-                <div class="absolute top-0 left-0 w-24 h-24 border-t-2 border-l-2 border-secondary-400/30 rounded-tl-3xl"></div>
-                <div class="absolute bottom-0 right-0 w-24 h-24 border-b-2 border-r-2 border-secondary-400/30 rounded-br-3xl"></div>
-
-                <!-- Icon -->
-                <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-secondary-100 to-secondary-200 flex items-center justify-center">
-                    <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <!-- Pinned Left Editorial Stage (Desktop Sticky; Natural Flow on Mobile) -->
+            <div class="lg:col-span-5 sc-pin sc-pin--sticky space-y-6">
+                <div data-sc-cue="0">
+                    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-secondary-700 mb-3">
+                        02 / Arah &amp; Tujuan
+                    </p>
+                    <h2 data-sc-cue="0" data-sc-kinetic="lines" class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold font-display text-ink-950 leading-tight mb-4">
+                        Visi, Misi &amp;<br>
+                        <span class="text-secondary-700">Tujuan Organisasi</span>
+                    </h2>
+                    <p class="text-ink-600 text-base leading-relaxed max-w-[42ch]">
+                        Landasan gerak dakwah kampus yang menyatukan keteguhan akhlak dan kecakapan intelektual mahasiswa vokasi.
+                    </p>
                 </div>
 
-                <h3 class="text-2xl sm:text-3xl font-bold font-display text-gradient-gold mb-6">Visi</h3>
-                <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-                    "Suplai Alumni yang <strong class="text-secondary-600">berafiliasi kepada islam</strong> dan optimalisasi peran kampus dalam upaya mentransformasi masyarakat menuju <strong class="text-primary-600">masyarakat madani</strong>."
-                </p>
+                <!-- Scroll-Coupled Chapter Progress Meter -->
+                <div class="hidden lg:block rounded-xl bg-white border border-ink-200 p-4">
+                    <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="font-mono uppercase tracking-wider text-ink-500">Fokus Bab</span>
+                        <span data-sc-active-step-label class="font-semibold text-primary-700">Visi Utama</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-ink-100 overflow-hidden">
+                        <div data-sc-chapter-meter class="h-full w-full bg-primary-600 origin-left transition-transform duration-300" style="transform: scaleX(0.2);"></div>
+                    </div>
+                </div>
 
-                <!-- Decorative divider -->
-                <div class="mt-8 flex items-center justify-center gap-3">
-                    <div class="w-16 h-px bg-gradient-to-r from-transparent to-secondary-400/50"></div>
-                    <span class="text-secondary-500">✦</span>
-                    <div class="w-16 h-px bg-gradient-to-l from-transparent to-secondary-400/50"></div>
+                <!-- Visi Manifesto Card -->
+                <div data-sc-cue="0.1" data-sc-step data-sc-step-title="Visi Utama"
+                     class="editorial-step rounded-3xl p-6 sm:p-8 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-secondary-700 font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-secondary-500"></span>
+                            Visi Kami
+                        </span>
+                        <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </div>
+                    <blockquote class="font-display text-lg sm:text-xl font-bold text-ink-900 leading-relaxed">
+                        "Suplai Alumni yang <span class="text-secondary-700 underline decoration-secondary-300 underline-offset-4">berafiliasi kepada islam</span> dan optimalisasi peran kampus dalam upaya mentransformasi masyarakat menuju <span class="text-primary-700 underline decoration-primary-300 underline-offset-4">masyarakat madani</span>."
+                    </blockquote>
                 </div>
             </div>
-        </div>
 
-        <!-- Misi Cards -->
-        <div class="max-w-5xl mx-auto">
-            <h3 class="text-2xl sm:text-3xl font-bold font-display text-center text-gray-900 mb-10 reveal">
-                Misi <span class="text-gradient">Kami</span>
-            </h3>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Misi 1 -->
-                <div class="reveal glass-card rounded-2xl p-6 sm:p-8 group" style="transition-delay: 0.1s;">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-primary-700 font-bold font-display text-lg">01</span>
-                        </div>
-                        <div>
-                            <h4 class="text-gray-800 font-semibold text-lg mb-2">Dakwah & Kajian</h4>
-                            <p class="text-gray-500 leading-relaxed text-sm">
-                                Menyelenggarakan kegiatan dakwah dan kajian keislaman secara rutin bagi mahasiswa Politeknik Negeri Padang untuk meningkatkan pemahaman agama Islam.
-                            </p>
-                        </div>
-                    </div>
+            <!-- Right Scrolling Narrative Steps: Misi & Tujuan -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="flex items-center justify-between pb-3 border-b border-ink-200">
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-950">Misi Kami</h3>
+                    <span class="font-mono text-xs text-ink-500">04 LANGKAH STRATEGIS</span>
                 </div>
 
-                <!-- Misi 2 -->
-                <div class="reveal glass-card rounded-2xl p-6 sm:p-8 group" style="transition-delay: 0.2s;">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary-100 to-secondary-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-secondary-700 font-bold font-display text-lg">02</span>
-                        </div>
-                        <div>
-                            <h4 class="text-gray-800 font-semibold text-lg mb-2">Silaturahmi & Ukhuwah</h4>
-                            <p class="text-gray-500 leading-relaxed text-sm">
-                                Membina dan mempererat silaturahmi serta ukhuwah Islamiyah antar mahasiswa muslim di lingkungan Politeknik Negeri Padang.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                @php
+                    $missions = [
+                        [
+                            'num' => '01',
+                            'title' => 'Dakwah & Kajian',
+                            'desc' => 'Menyelenggarakan kegiatan dakwah dan kajian keislaman secara rutin bagi mahasiswa Politeknik Negeri Padang untuk meningkatkan pemahaman agama Islam.',
+                            'accent' => 'primary',
+                        ],
+                        [
+                            'num' => '02',
+                            'title' => 'Silaturahmi & Ukhuwah',
+                            'desc' => 'Membina dan mempererat silaturahmi serta ukhuwah Islamiyah antar mahasiswa muslim di lingkungan Politeknik Negeri Padang.',
+                            'accent' => 'secondary',
+                        ],
+                        [
+                            'num' => '03',
+                            'title' => 'Pengembangan SDM',
+                            'desc' => 'Menjadi pusat pengembangan sumber daya manusia yang berbasis nilai-nilai Islam, menggabungkan kompetensi vokasi dengan karakter religius.',
+                            'accent' => 'primary',
+                        ],
+                        [
+                            'num' => '04',
+                            'title' => 'Pemahaman Komprehensif',
+                            'desc' => 'Membekali mahasiswa dengan pemahaman agama Islam yang komprehensif dan moderat di samping kompetensi teknis yang dipelajari di kampus.',
+                            'accent' => 'secondary',
+                        ],
+                    ];
+                @endphp
 
-                <!-- Misi 3 -->
-                <div class="reveal glass-card rounded-2xl p-6 sm:p-8 group" style="transition-delay: 0.3s;">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-primary-700 font-bold font-display text-lg">03</span>
-                        </div>
-                        <div>
-                            <h4 class="text-gray-800 font-semibold text-lg mb-2">Pengembangan SDM</h4>
-                            <p class="text-gray-500 leading-relaxed text-sm">
-                                Menjadi pusat pengembangan sumber daya manusia yang berbasis nilai-nilai Islam, menggabungkan kompetensi vokasi dengan karakter religius.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Misi 4 -->
-                <div class="reveal glass-card rounded-2xl p-6 sm:p-8 group" style="transition-delay: 0.4s;">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary-100 to-secondary-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                            <span class="text-secondary-700 font-bold font-display text-lg">04</span>
-                        </div>
-                        <div>
-                            <h4 class="text-gray-800 font-semibold text-lg mb-2">Pemahaman Komprehensif</h4>
-                            <p class="text-gray-500 leading-relaxed text-sm">
-                                Membekali mahasiswa dengan pemahaman agama Islam yang komprehensif dan moderat di samping kompetensi teknis yang dipelajari di kampus.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tujuan -->
-        <div class="max-w-4xl mx-auto mt-16 reveal">
-            <div class="glass-card rounded-3xl p-8 sm:p-10">
-                <h3 class="text-2xl font-bold font-display text-center text-gray-900 mb-8">
-                    Tujuan <span class="text-gradient">Organisasi</span>
-                </h3>
                 <div class="space-y-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    @foreach($missions as $idx => $misi)
+                        <article data-sc-cue="{{ number_format($idx * 0.06, 2) }}"
+                                 data-sc-step
+                                 data-sc-step-title="Misi {{ $misi['num'] }}: {{ $misi['title'] }}"
+                                 class="editorial-step rounded-2xl p-6 sm:p-7">
+                            <div class="flex items-start gap-4 sm:gap-5">
+                                <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-mono font-bold text-sm
+                                    {{ $misi['accent'] === 'primary' ? 'bg-primary-100 text-primary-800 border border-primary-200' : 'bg-secondary-100 text-secondary-800 border border-secondary-200' }}">
+                                    {{ $misi['num'] }}
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-ink-900 mb-1.5">{{ $misi['title'] }}</h4>
+                                    <p class="text-ink-600 text-sm sm:text-base leading-relaxed max-w-[60ch]">
+                                        {{ $misi['desc'] }}
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <!-- Tujuan Organisasi Block -->
+                <div data-sc-cue="0.2"
+                     data-sc-step
+                     data-sc-step-title="Tujuan Organisasi"
+                     class="editorial-step rounded-3xl p-6 sm:p-8 mt-8">
+                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-ink-200">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-widest text-primary-700 mb-1">Muara Gerakan</p>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-ink-950">Tujuan Organisasi</h3>
                         </div>
-                        <p class="text-gray-600 leading-relaxed">Terbentuknya pribadi muslim yang <strong class="text-gray-800">kaffah</strong>.</p>
+                        <span class="font-mono text-xs text-ink-500">4 TARGET UTAMA</span>
                     </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </div>
-                        <p class="text-gray-600 leading-relaxed">Terwujudnya budaya <strong class="text-gray-800">saling mengajak</strong> ke arah yang lebih baik.</p>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </div>
-                        <p class="text-gray-600 leading-relaxed">Mensuplai alumni PNP yang <strong class="text-gray-800">berafiliasi kepada Islam</strong> setelah pasca kampus.</p>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </div>
-                        <p class="text-gray-600 leading-relaxed">Terciptanya kampus PNP madani dengan <strong class="text-gray-800">suasana Islam</strong>.</p>
-                    </div>
+
+                    <ul class="divide-y divide-ink-200">
+                        <li class="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5">
+                            <span class="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <p class="text-ink-700 leading-relaxed text-sm sm:text-base">Terbentuknya pribadi muslim yang <strong class="text-ink-950 font-semibold">kaffah</strong>.</p>
+                        </li>
+                        <li class="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5">
+                            <span class="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <p class="text-ink-700 leading-relaxed text-sm sm:text-base">Terwujudnya budaya <strong class="text-ink-950 font-semibold">saling mengajak</strong> ke arah yang lebih baik.</p>
+                        </li>
+                        <li class="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5">
+                            <span class="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <p class="text-ink-700 leading-relaxed text-sm sm:text-base">Mensuplai alumni PNP yang <strong class="text-ink-950 font-semibold">berafiliasi kepada Islam</strong> setelah pasca kampus.</p>
+                        </li>
+                        <li class="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5">
+                            <span class="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <p class="text-ink-700 leading-relaxed text-sm sm:text-base">Terciptanya kampus PNP madani dengan <strong class="text-ink-950 font-semibold">suasana Islam</strong>.</p>
+                        </li>
+                    </ul>
                 </div>
             </div>
+
         </div>
     </div>
 </section>

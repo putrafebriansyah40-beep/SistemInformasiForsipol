@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h2 class="text-lg font-bold font-display text-ink-950">
             {{ __('Informasi Profil') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="mt-1 text-sm text-ink-600">
             {{ __("Perbarui biodata dan informasi profil akun Anda.") }}
         </p>
     </header>
@@ -13,7 +13,7 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6" x-data="{
+    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-5" x-data="{
         jurusan: '{{ old('jurusan', $user->jurusan) }}',
         program_studi: '{{ old('program_studi', $user->program_studi) }}',
         programStudiList: {
@@ -34,33 +34,33 @@
 
         <div>
             <x-input-label for="name" :value="__('Nama')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <x-text-input id="name" name="name" type="text" class="mt-1.5 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
         <div>
             <x-input-label for="nim" :value="__('NIM')" />
-            <x-text-input id="nim" name="nim" type="text" class="mt-1 block w-full" :value="old('nim', $user->nim)" />
+            <x-text-input id="nim" name="nim" type="text" class="mt-1.5 block w-full font-mono" :value="old('nim', $user->nim)" />
             <x-input-error class="mt-2" :messages="$errors->get('nim')" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" autocomplete="username" />
+            <x-text-input id="email" name="email" type="email" class="mt-1.5 block w-full" :value="old('email', $user->email)" autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
                 <div>
-                    <p class="text-sm mt-2 text-gray-800">
+                    <p class="text-sm mt-2 text-ink-800">
                         {{ __('Alamat email Anda belum terverifikasi.') }}
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="underline text-sm text-primary-700 hover:text-primary-800 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-600">
                             {{ __('Klik di sini untuk mengirim ulang email verifikasi.') }}
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-medium text-sm text-green-600">
+                        <p class="mt-2 font-medium text-sm text-green-700">
                             {{ __('Tautan verifikasi baru telah dikirim ke alamat email Anda.') }}
                         </p>
                     @endif
@@ -74,19 +74,19 @@
         @endphp
         <div x-data="{ waValue: '{{ $wa }}' }">
             <x-input-label for="no_whatsapp_visible" :value="__('No. WhatsApp')" />
-            <div class="mt-1 flex rounded-xl shadow-sm">
-                <span class="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-700 font-medium sm:text-sm">
+            <div class="mt-1.5 flex rounded-xl shadow-2xs">
+                <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-ink-300 bg-ink-100 text-ink-700 font-mono font-medium text-sm">
                     +62
                 </span>
                 <input type="hidden" name="no_whatsapp" x-bind:value="waValue ? '62' + waValue.replace(/^0+/, '') : ''" />
-                <input id="no_whatsapp_visible" type="text" x-model="waValue" class="flex-1 block w-full rounded-none rounded-r-xl border-gray-200 bg-gray-50/50 backdrop-blur-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 focus:bg-white transition duration-200 px-4 py-3 sm:text-sm" placeholder="81234567890" />
+                <input id="no_whatsapp_visible" type="text" x-model="waValue" class="flex-1 block w-full min-w-0 rounded-none rounded-r-xl border-ink-300 bg-white text-ink-900 font-mono focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 transition px-4 py-2.5 text-sm sm:text-base" placeholder="81234567890" />
             </div>
             <x-input-error class="mt-2" :messages="$errors->get('no_whatsapp')" />
         </div>
 
         <div>
             <x-input-label for="jenis_kelamin" :value="__('Jenis Kelamin')" />
-            <select id="jenis_kelamin" name="jenis_kelamin" class="mt-1 block w-full border-gray-200 bg-gray-50/50 backdrop-blur-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 focus:bg-white rounded-xl shadow-sm transition duration-200 px-4 py-3">
+            <select id="jenis_kelamin" name="jenis_kelamin" class="mt-1.5 block w-full border-ink-300 bg-white text-ink-900 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 rounded-xl shadow-2xs transition px-4 py-2.5 text-sm sm:text-base">
                 <option value="">— Pilih —</option>
                 <option value="L" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'L' ? 'selected' : '' }}>Ikhwan</option>
                 <option value="P" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'P' ? 'selected' : '' }}>Akhwat</option>
@@ -96,7 +96,7 @@
 
         <div>
             <x-input-label for="jurusan" :value="__('Jurusan')" />
-            <select id="jurusan" name="jurusan" x-model="jurusan" @change="program_studi = ''" class="mt-1 block w-full border-gray-200 bg-gray-50/50 backdrop-blur-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 focus:bg-white rounded-xl shadow-sm transition duration-200 px-4 py-3">
+            <select id="jurusan" name="jurusan" x-model="jurusan" @change="program_studi = ''" class="mt-1.5 block w-full border-ink-300 bg-white text-ink-900 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 rounded-xl shadow-2xs transition px-4 py-2.5 text-sm sm:text-base">
                 <option value="">— Pilih Jurusan —</option>
                 <template x-for="(prodi, jur) in programStudiList" :key="jur">
                     <option :value="jur" x-text="jur" :selected="jur === '{{ old('jurusan', $user->jurusan) }}'"></option>
@@ -107,7 +107,7 @@
 
         <div>
             <x-input-label for="program_studi" :value="__('Program Studi')" />
-            <select id="program_studi" name="program_studi" x-model="program_studi" class="mt-1 block w-full border-gray-200 bg-gray-50/50 backdrop-blur-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 focus:bg-white rounded-xl shadow-sm transition duration-200 px-4 py-3">
+            <select id="program_studi" name="program_studi" x-model="program_studi" class="mt-1.5 block w-full border-ink-300 bg-white text-ink-900 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 rounded-xl shadow-2xs transition px-4 py-2.5 text-sm sm:text-base">
                 <option value="">— Pilih Program Studi —</option>
                 <template x-for="prodi in currentProgramStudi" :key="prodi">
                     <option :value="prodi" x-text="prodi" :selected="prodi === '{{ old('program_studi', $user->program_studi) }}'"></option>
@@ -117,32 +117,32 @@
         </div>
 
         @if($user->role === 'bendahara')
-            <div class="pt-4 border-t border-gray-200">
-                <h3 class="text-md font-semibold text-gray-900 mb-4">Informasi Rekening Bank (Khusus Bendahara)</h3>
-                
-                <div class="space-y-6">
+            <div class="pt-5 border-t border-ink-200">
+                <h3 class="text-base font-bold font-display text-ink-950 mb-4">Informasi Rekening Bank (Khusus Bendahara)</h3>
+
+                <div class="space-y-5">
                     <div>
                         <x-input-label for="nama_bank" :value="__('Nama Bank (contoh: BCA, Mandiri)')" />
-                        <x-text-input id="nama_bank" name="nama_bank" type="text" class="mt-1 block w-full" :value="old('nama_bank', $user->nama_bank)" />
+                        <x-text-input id="nama_bank" name="nama_bank" type="text" class="mt-1.5 block w-full" :value="old('nama_bank', $user->nama_bank)" />
                         <x-input-error class="mt-2" :messages="$errors->get('nama_bank')" />
                     </div>
 
                     <div>
                         <x-input-label for="rekening_bank" :value="__('Nomor Rekening')" />
-                        <x-text-input id="rekening_bank" name="rekening_bank" type="text" class="mt-1 block w-full" :value="old('rekening_bank', $user->rekening_bank)" />
+                        <x-text-input id="rekening_bank" name="rekening_bank" type="text" class="mt-1.5 block w-full font-mono" :value="old('rekening_bank', $user->rekening_bank)" />
                         <x-input-error class="mt-2" :messages="$errors->get('rekening_bank')" />
                     </div>
 
                     <div>
                         <x-input-label for="atas_nama_bank" :value="__('Atas Nama Rekening')" />
-                        <x-text-input id="atas_nama_bank" name="atas_nama_bank" type="text" class="mt-1 block w-full" :value="old('atas_nama_bank', $user->atas_nama_bank)" />
+                        <x-text-input id="atas_nama_bank" name="atas_nama_bank" type="text" class="mt-1.5 block w-full" :value="old('atas_nama_bank', $user->atas_nama_bank)" />
                         <x-input-error class="mt-2" :messages="$errors->get('atas_nama_bank')" />
                     </div>
                 </div>
             </div>
         @endif
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 pt-2">
             <x-primary-button>{{ __('Simpan') }}</x-primary-button>
 
             @if (session('status') === 'profile-updated')
@@ -151,7 +151,7 @@
                     x-show="show"
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
+                    class="text-sm font-medium text-green-700"
                 >{{ __('Tersimpan.') }}</p>
             @endif
         </div>

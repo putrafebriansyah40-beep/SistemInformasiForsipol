@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Scroll-Craft Engine Stylesheet (Layout-Agnostic Runtime)
+   Drives [data-sc-act], [data-sc-cue], [data-sc-kinetic], [data-sc-depth],
+   [data-sc-magnet], [data-sc-tilt], [data-sc-spotlight], .sc-track & .sc-pin
+   ========================================================================== */
+
+:root {
+  --sc-page-p: 0;
+  --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sc-dur: 720ms;
+}
+
+/* Progress Bar Utility */
+.sc-page-progress {
+  transform: scaleX(var(--sc-page-p, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Pinned Chapter Track (Desktop sticky stage; natural flow on mobile) */
+.sc-track {
+  position: relative;
+  --sc-p: 0;
+}
+
+.sc-pin {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .sc-pin--sticky {
+    position: sticky;
+    top: 7.25rem;
+  }
+}
+
+/* Depth Planes (controlled via --sc-p on parent [data-sc-act]) */
+[data-sc-depth] {
+  will-change: transform;
+  transform: translate3d(0, var(--sc-depth-y, 0px), 0);
+  transition: transform 80ms linear;
+}
+
+/* Cue Choreography (Progressive Enhancement: visible unless sc-ready + motion allowed) */
+html.sc-ready [data-sc-cue] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--sc-dur) var(--sc-ease) var(--sc-delay, 0ms),
+    transform var(--sc-dur) var(--sc-ease) var(--sc-delay, 0ms);
+}
+
+html.sc-ready [data-sc-cue][data-sc-dir="left"] {
+  transform: translate3d(-22px, 0, 0);
+}
+
+html.sc-ready [data-sc-cue][data-sc-dir="right"] {
+  transform: translate3d(22px, 0, 0);
+}
+
+html.sc-ready [data-sc-cue].is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Kinetic Text Masking */
+[data-sc-kinetic] .sc-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+[data-sc-kinetic] .sc-line-inner {
+  display: inline-block;
+}
+
+html.sc-ready [data-sc-kinetic] .sc-line-inner {
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  transition:
+    transform 820ms var(--sc-ease) var(--sc-line-delay, 0ms),
+    opacity 540ms var(--sc-ease) var(--sc-line-delay, 0ms);
+}
+
+html.sc-ready [data-sc-kinetic].is-in .sc-line-inner,
+html.sc-ready .is-in [data-sc-kinetic] .sc-line-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* When kinetic container itself carries data-sc-cue, let inner lines own reveal */
+html.sc-ready [data-sc-cue][data-sc-kinetic] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Interactive Spotlight Surface */
+[data-sc-spotlight] {
+  position: relative;
+  --sc-mx: 50%;
+  --sc-my: 50%;
+  --sc-spot-alpha: 0;
+}
+
+[data-sc-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--sc-spot-alpha, 0);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--sc-mx) var(--sc-my),
+    color-mix(in oklch, var(--color-primary-500, #0ea5e9) 10%, transparent),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+[data-sc-spotlight] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Magnetic CTA */
+[data-sc-magnet] {
+  transition: transform 240ms var(--sc-ease);
+  will-change: transform;
+}
+
+/* 3D Tilt Showcase */
+[data-sc-tilt] {
+  transition: transform 320ms var(--sc-ease);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Scroll-coupled Timeline Active Chapter Steps */
+[data-sc-step] {
+  transition:
+    border-color 300ms ease,
+    background-color 300ms ease,
+    transform 360ms var(--sc-ease),
+    opacity 360ms ease;
+}
+
+/* Reduced Motion Accessibility Parity */
+@media (prefers-reduced-motion: reduce) {
+  html.sc-ready [data-sc-cue],
+  html.sc-ready [data-sc-cue][data-sc-dir="left"],
+  html.sc-ready [data-sc-cue][data-sc-dir="right"],
+  html.sc-ready [data-sc-kinetic] .sc-line-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-sc-depth],
+  [data-sc-magnet],
+  [data-sc-tilt] {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sc-page-progress {
+    transition: none !important;
+  }
+}
+
+/* Mobile safety: flatten parallax & tilt on coarse/small screens */
+@media (max-width: 767px), (hover: none) {
+  [data-sc-depth],
+  [data-sc-magnet],
+  [data-sc-tilt] {
+    transform: none !important;
+  }
+}
